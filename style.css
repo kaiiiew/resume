@@ -179,7 +179,8 @@ a {
 
 /* Hide static stars in light mode */
 .light .stars,
-.light .stars::after {
+.light .stars::after,
+.light .shooting-star {
     display: none;
 }
 
@@ -194,6 +195,38 @@ a {
     z-index: 50;
     pointer-events: none;
     display: none;
+}
+
+.light .leaf:nth-child(9) {
+    background: radial-gradient(ellipse at 30% 30%, #4caf50, #8bc34a, #ffc107);
+}
+
+.light .leaf:nth-child(10) {
+    background: radial-gradient(ellipse at 30% 30%, #43a047, #9ccc65, #ffb300);
+}
+
+.light .leaf:nth-child(11) {
+    background: radial-gradient(ellipse at 30% 30%, #388e3c, #aed581, #ff9800);
+}
+
+.light .leaf:nth-child(12) {
+    background: radial-gradient(ellipse at 30% 30%, #2e7d32, #8bc34a, #ffa000);
+}
+
+.light .leaf:nth-child(13) {
+    background: radial-gradient(ellipse at 30% 30%, #66bb6a, #c5e1a5, #fb8c00);
+}
+
+.light .leaf:nth-child(14) {
+    background: radial-gradient(ellipse at 30% 30%, #81c784, #dcedc8, #ffb74d);
+}
+
+.light .leaf:nth-child(15) {
+    background: radial-gradient(ellipse at 30% 30%, #7cb342, #c5e1a5, #ff9800);
+}
+
+.light .leaf:nth-child(16) {
+    background: radial-gradient(ellipse at 30% 30%, #558b2f, #aed581, #ffa726);
 }
 
 .leaf::before {
@@ -278,6 +311,9 @@ a {
     }
 }
 
+.light .leaf {
+    display: block;
+}
 /* Show leaves in light mode */
 body {
     background: var(--bg);
