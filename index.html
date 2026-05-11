@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kyle Adrian N. Centeno | Front-End Developer & UI Engineer</title>
+
+    <!-- EmailJS SDK (loaded before main.js) -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        // Initialize EmailJS with your Public Key
+        emailjs.init('VVix4UStPXwpsOada');
+        console.log('EmailJS initialized');
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+    <!-- ===== STARRY BACKGROUND (Night Mode) ===== -->
+    <div class="stars" aria-hidden="true"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+
+    <!-- ===== FALLING LEAVES (Day Mode) ===== -->
+    <div class="leaf" aria-hidden="true"></div>
+    <div class="leaf" aria-hidden="true"></div>
+    <div class="leaf" aria-hidden="true"></div>
+    <div class="leaf" aria-hidden="true"></div>
+    <div class="leaf" aria-hidden="true"></div>
+    <div class="leaf" aria-hidden="true"></div>
+    <div class="leaf" aria-hidden="true"></div>
+    <div class="leaf" aria-hidden="true"></div>
+
+    <!-- ===== NAVBAR ===== -->
+    <header>
+        <div class="container nav">
+            <a href="#home" class="brand" aria-label="Kyle Centeno">
+                <span class="dot" aria-hidden="true"></span>
+                <span class="brand-text">Kyle Centeno</span>
+            </a>
+
+            <!-- Hamburger toggle for small screens -->
+            <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="primaryNav"
+                aria-label="Toggle navigation">
+                <span class="hamburger" aria-hidden="true"></span>
+            </button>
+
+            <nav id="primaryNav" aria-label="Primary">
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#edu-exp">Education & Experience</a></li>
+                    <li><a href="#certifications">Certifications</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="actions">
+                <button id="themeToggle" class="btn ghost" aria-label="Toggle theme">🌙</button>
+
+                <div class="dropdown" style="position: relative;"> <!-- Ensure parent is relative -->
+                    <button class="btn" id="downloadToggle">
+                        Download <span style="margin-left:5px; font-size: 0.7rem;">▼</span>
+                        <!-- Added id="downloadMenu" -->
+                        <div class="dropdown-content" id="downloadMenu">
+                            <a href="files/CV_Kyle-Adrian-Centeno (2).pdf" download>Download CV</a>
+                            <a href="files/Resume - Centeno, Kyle.pdf" download>Download Resume</a>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="container">
+
+        <!-- ===== HERO ===== -->
+        <section id="home" class="hero" aria-labelledby="intro-title">
+            <div>
+                <span class="tag">Available for work • Remote / Onsite</span>
+                <h1 id="intro-title">
+                    Hi, I’m <span class="gradient-text"
+                        style="background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent;">Kyle
+                        Adrian N. Centeno</span>, a student with a passion for learning, collaboration, and self-growth.
+                </h1>
+                <p class="lead">
+                    I enjoy taking on challenges, working with others, and turning ideas into something meaningful and
+                    impactful. My goal is to keep growing into someone who creates value both in projects and in
+                    people’s lives.
+                </p>
+                <div class="actions">
+                    <a href="#projects" class="btn">See my work</a>
+                    <a href="#contact" class="btn ghost">Let’s collaborate</a>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <div class="avatar" aria-hidden="true">
+                        <img alt="Kyle Adrian Centeno Portrait" src="files/AB27F13A-542B-4147-90B4-CA110D11297B.JPEG" />
+                    </div>
+                    <div>
+                        <h3 style="margin: 0;">Kyle Adrian N. Centeno</h3>
+                        <p class="tiny" style="margin: 4px 0 0;">Front‑end Developer • UI Engineer</p>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px;">
+                    <div class="panel" style="text-align: center;">
+                        <div class="tiny">Primary Stack</div>
+                        <strong>HTML • CSS • JS</strong>
+                    </div>
+                    <div class="panel" style="text-align: center;">
+                        <div class="tiny">Frameworks</div>
+                        <strong>Flutter</strong>
+                    </div>
+                    <div class="panel" style="text-align: center;">
+                        <div class="tiny">Tools</div>
+                        <strong>Git • Figma • Canva</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PROJECTS ===== -->
+        <section id="projects" aria-labelledby="projects-title">
+            <div class="section-header">
+                <h2 id="projects-title">Projects</h2>
+                <p>Filter and explore selected work.</p>
+            </div>
+
+            <div class="toolbar">
+                <div class="search">
+                    <label class="tiny" for="searchInput">Search</label>
+                    <input id="searchInput" type="search"
+                        placeholder="Search projects by title, tag, or description…" />
+                </div>
+                <div class="filters" role="tablist" aria-label="Project filters">
+                    <button class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
+                    <button class="chip" data-filter="design" role="tab" aria-selected="false">Design</button>
+                    <button class="chip" data-filter="web" role="tab" aria-selected="false">Web</button>
+                    <button class="chip" data-filter="mobile" role="tab" aria-selected="false">Mobile</button>
+                    <button class="chip" data-filter="open-source" role="tab" aria-selected="false">Open Source</button>
+                </div>
+            </div>
+
+            <div class="grid" id="projectGrid" aria-live="polite"></div>
+        </section>
+
+        <!-- ===== ABOUT ===== -->
+        <section id="about" aria-labelledby="about-title">
+            <div class="section-header">
+                <h2 id="about-title">About</h2>
+                <p>A bit about me and how I work.</p>
+            </div>
+            <div class="about-grid"
+                style="display: grid; grid-template-columns: 1.5fr 1.5fr; gap: 24px; font-size: 1.1rem;">
+                <article class="panel">
+                    <h3 style="margin-top: 1rem; font-size: 1.4rem;">Who I am</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.7;">
+                        I, Kyle Adrian Centeno, am someone who values growth, curiosity, and meaningful connections. I
+                        enjoy working with others, learning from new experiences, and finding creative ways to approach
+                        challenges. Every opportunity I take on helps me grow not only in skills but also as a person —
+                        more responsible, collaborative, and open to new perspectives.
+                    </p>
+                    <ul style="padding-left: 30px; line-height: 1.8; font-size: 1.05rem;">
+                        <li>🌱 I'm always eager to learn and grow from new experiences.</li>
+                        <li>🤝 I value teamwork and enjoy collaborating with others to achieve goals.</li>
+                        <li>🎯 I pay attention to the little things, knowing they make a big difference.</li>
+                    </ul>
+                </article>
+                <aside class="panel">
+                    <h3 style="margin-top: 0; font-size: 1.4rem;">Skills</h3>
+                    <div class="skills" id="skills"></div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ===== EDUCATION & EXPERIENCE ===== -->
+        <section class="edu-exp" id="edu-exp">
+
+            <!-- Education Column -->
+            <div class="edu-exp-col" id="edu-col">
+                <h2>Education</h2>
+                <div class="section-header">
+                    <p>Academic background and achievements.</p>
+                </div>
+                <div class="edu-exp-list">
+                    <div class="edu-exp-card">
+                        <div style="display: flex; gap: 16px; align-items: flex-start; margin-bottom: 16px;">
+                            <div class="edu-logo">
+                                <img src="files/LCUP.png" alt="La Consolacion University Philippines logo">
+                            </div>
+                            <div>
+                                <div class="edu-exp-date">2022 – 2026</div>
+                                <div class="edu-exp-title">La Consolacion University Philippines</div>
+                                <div class="edu-exp-org">Bachelor of Science in Information Technology</div>
+                            </div>
+                        </div>
+                        <ul class="edu-exp-bullets">
+                            <li>1st to 4th year Dean's Lister (2022 – 2026)</li>
+                            <li>Active member, Junior Philippine Student Society for Information Technology Education
+                                (LCUP - JPSSITE)</li>
+                            <li>Relevant coursework: Web Development, UI/UX, Database Systems</li>
+                        </ul>
+                    </div>
+                    <div class="edu-exp-card">
+                        <div style="display: flex; gap: 16px; align-items: flex-start; margin-bottom: 16px;">
+                            <div class="edu-logo">
+                                <img src="files/BES.png" alt="Bulacan Ecumenical School logo">
+                            </div>
+                            <div>
+                                <div class="edu-exp-date">2021 – 2022</div>
+                                <div class="edu-exp-title">Bulacan Ecumenical School Senior High</div>
+                                <div class="edu-exp-org">STEM Strand</div>
+                            </div>
+                        </div>
+                        <ul class="edu-exp-bullets">
+                            <li>Graduated with Honors | GWA: 1.25</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experience Column -->
+            <div class="edu-exp-col" id="exp-col">
+                <h2>Experience</h2>
+                <div class="section-header">
+                    <p>Roles and highlights.</p>
+                </div>
+                <div class="exp-scroll">
+                    <div class="edu-exp-card">
+                        <div class="edu-exp-date">February to May 2026</div>
+                        <div class="edu-exp-title">On-the-Job Training</div>
+                        <div class="edu-exp-org">TP - Alphaland Makati</div>
+                        <ul class="edu-exp-bullets">
+                            <li>Desktop Support Engineer</li>
+                        </ul>
+                    </div>
+                    <div class="edu-exp-card">
+                        <div class="edu-exp-date">2025</div>
+                        <div class="edu-exp-title">Committee</div>
+                        <div class="edu-exp-org">LCUP - JPSSITE</div>
+                        <ul class="edu-exp-bullets">
+                            <li>Pushing Tech Limits.</li>
+                        </ul>
+                    </div>
+                    <div class="edu-exp-card">
+                        <div class="edu-exp-date">2024</div>
+                        <div class="edu-exp-title">Committee</div>
+                        <div class="edu-exp-org">LCUP - JPSSITE</div>
+                        <ul class="edu-exp-bullets">
+                            <li>Click, Code, Secure, Discover: A Hands-On Tech Adventure.</li>
+                        </ul>
+                    </div>
+                    <div class="edu-exp-card">
+                        <div class="edu-exp-date">2024</div>
+                        <div class="edu-exp-title">Committee</div>
+                        <div class="edu-exp-org">LCUP - JPSSITE</div>
+                        <ul class="edu-exp-bullets">
+                            <li>Smart Solutions: AI Tools for Business, Education, and Innovation.</li>
+                        </ul>
+                    </div>
+                    <div class="edu-exp-card">
+                        <div class="edu-exp-date">2024</div>
+                        <div class="edu-exp-title">Committee</div>
+                        <div class="edu-exp-org">LCUP - JPSSITE</div>
+                        <ul class="edu-exp-bullets">
+                            <li>Stream your Ideas: A new era of content creation with OBS Studio.</li>
+                        </ul>
+                    </div>
+                    <div class="edu-exp-card">
+                        <div class="edu-exp-date">2024</div>
+                        <div class="edu-exp-title">Committee</div>
+                        <div class="edu-exp-org">LCUP - JPSSITE</div>
+                        <ul class="edu-exp-bullets">
+                            <li>Ethical Hacking: Juggling Technology and Morality.</li>
+                        </ul>
+                    </div>
+                    <div class="edu-exp-card">
+                        <div class="edu-exp-date">2024</div>
+                        <div class="edu-exp-title">Committee</div>
+                        <div class="edu-exp-org">LCUP - JPSSITE</div>
+                        <ul class="edu-exp-bullets">
+                            <li>Coding for Impact: Leveraging Technology to Solve Real-World Challenges.</li>
+                        </ul>
+                    </div>
+                    <div class="edu-exp-card">
+                        <div class="edu-exp-date">2024</div>
+                        <div class="edu-exp-title">Shirt Layout Participant</div>
+                        <div class="edu-exp-org">LCUP - JPSSITE</div>
+                        <ul class="edu-exp-bullets">
+                            <li>Organizational T-Shirt Layout Competition.</li>
+                        </ul>
+                    </div>
+                    <div class="edu-exp-card">
+                        <div class="edu-exp-date">2024</div>
+                        <div class="edu-exp-title">Committee</div>
+                        <div class="edu-exp-org">LCUP - JPSSITE</div>
+                        <ul class="edu-exp-bullets">
+                            <li>St. Elined Foundation Inc. Outreach Program.</li>
+                        </ul>
+                    </div>
+                    <div class="edu-exp-card">
+                        <div class="edu-exp-date">2024</div>
+                        <div class="edu-exp-title">Technical Writing Participant</div>
+                        <div class="edu-exp-org">PSITE</div>
+                        <ul class="edu-exp-bullets">
+                            <li>International Research Conference on Information Technology Education - IRCITE 2024.
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="edu-exp-card">
+                        <div class="edu-exp-date">2023 - 2024</div>
+                        <div class="edu-exp-title">Secretary</div>
+                        <div class="edu-exp-org">LCUP - JPSSITE</div>
+                        <ul class="edu-exp-bullets">
+                            <li>Former Organizational - Secretary</li>
+                        </ul>
+                    </div>
+                    <div class="edu-exp-card">
+                        <div class="edu-exp-date">2023</div>
+                        <div class="edu-exp-title">Secretary</div>
+                        <div class="edu-exp-org">LCUP - JPSSITE</div>
+                        <ul class="edu-exp-bullets">
+                            <li>From Pixels to Perfection: Unleashing Creativity in Game Development and Graphic
+                                Designing.</li>
+                        </ul>
+                    </div>
+                    <div class="edu-exp-card">
+                        <div class="edu-exp-date">2023</div>
+                        <div class="edu-exp-title">Secretary</div>
+                        <div class="edu-exp-org">LCUP - JPSSITE</div>
+                        <ul class="edu-exp-bullets">
+                            <li>IT Trends Navigating the Ever - Changing Digital Landscape.</li>
+                        </ul>
+                    </div>
+                    <div class="edu-exp-card">
+                        <div class="edu-exp-date">2023</div>
+                        <div class="edu-exp-title">Support Committee</div>
+                        <div class="edu-exp-org">PSITE</div>
+                        <ul class="edu-exp-bullets">
+                            <li>Regional Assembly on Information Technology Education 2023 - RAITE 2023.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="certifications" aria-labelledby="cert-title">
+            <div class="section-header">
+                <h2 id="cert-title">Certifications</h2>
+                <p>Professional and academic certifications earned.</p>
+            </div>
+            <div class="cert-list">
+                <article class="panel cert-card">
+                    <div class="cert-grid">
+                        <div class="cert-img">
+                            <img src="files/Cert1.png" alt="Cisco Networking Academy Certificate" class="cert-view-img"
+                                tabindex="0">
+                        </div>
+                        <div class="cert-info">
+                            <h3>Cisco Networking Academy</h3>
+                            <p class="tiny">Cisco Introduction to Cybersecurity (2025)</p>
+                            <p>Completed a comprehensive IT training program focused on essential technical and support
+                                skills, including troubleshooting, customer service, networking, operating systems,
+                                system administration, and fundamental cybersecurity principles. Gained hands-on
+                                experience in resolving technical issues, supporting users, and maintaining reliable and
+                                secure IT operations.</p>
+                        </div>
+                        <div class="cert-img">
+                            <img src="files/Cert.png" alt="Microsoft Office Specialist Certificate"
+                                class="cert-view-img" tabindex="0">
+                        </div>
+                        <div class="cert-info">
+                            <h3>Microsoft Office Specialist Certificate</h3>
+                            <p class="tiny">Microsoft Excel (Office 2019)</p>
+                            <p>I've just finished a comprehensive program where I focused on a wide range of essential
+                                IT skills. I'm now proficient in troubleshooting and providing great customer service,
+                                with a solid foundation in networking and operating systems. I also gained valuable
+                                experience in system administration and fundamental security principles.</p>
+                        </div>
+                    </div>
+                </article>
+                <!-- Add more certifications as needed -->
+            </div>
+        </section>
+
+        <!-- ===== CONTACT ===== -->
+        <section id="contact" aria-labelledby="contact-title">
+            <div class="section-header">
+                <h2 id="contact-title">Contact</h2>
+                <p>Let’s build something great together.</p>
+            </div>
+
+            <div class="contact-grid">
+                <form id="contactForm" class="panel" novalidate>
+                    <div>
+                        <label class="tiny" for="name">Name</label>
+                        <input id="name" name="name" autocomplete="name" required placeholder="Your full name" />
+                    </div>
+                    <div>
+                        <label class="tiny" for="email">Email</label>
+                        <input id="email" name="email" type="email" autocomplete="email" required
+                            placeholder="you@example.com" />
+                    </div>
+                    <div>
+                        <label class="tiny" for="subject">Subject</label>
+                        <input id="subject" name="subject" required placeholder="Project inquiry" />
+                    </div>
+                    <div>
+                        <label class="tiny" for="message">Message</label>
+                        <textarea id="message" name="message" required
+                            placeholder="Tell me about your project, timeline, and goals…"></textarea>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <input type="submit" class="btn" value="Send message" />
+                        <span id="formStatus" class="tiny" role="status" aria-live="polite"></span>
+                    </div>
+                </form>
+
+                <aside class="panel">
+                    <h3 style="margin-top: 0; margin-bottom: 16px;">Elsewhere</h3>
+                    <ul class="social-list">
+                        <li>
+                            <a href="https://github.com/kaiiiew" target="_blank" rel="noopener" aria-label="GitHub">
+                                <img src="files/github.png" alt="" aria-hidden="true" class="social-icon">
+                                <span>GitHub</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/in/kyle-adrian-centeno-1838b233b/" target="_blank"
+                                rel="noopener" aria-label="LinkedIn">
+                                <img src="files/linkedin.png" alt="" aria-hidden="true" class="social-icon">
+                                <span>LinkedIn</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:kylecenteno1423@gmail.com" aria-label="Email Address">
+                                <img src="files/email.png" alt="" aria-hidden="true" class="social-icon">
+                                <span>Email</span>
+                            </a>
+                        </li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div
+                style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                <p style="margin: 0;">&copy; <span id="year"></span> Centeno, Kyle. All rights reserved.</p>
+                <a href="#home" class="btn ghost">Back to top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== MODAL (Project details) ===== -->
+    <dialog id="projectModal"
+        style="border: 0; border-radius: 18px; padding: 0; width: min(860px, 96%); background: var(--panel); color: var(--text); box-shadow: var(--shadow);">
+        <div
+            style="padding: 16px 16px 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid color-mix(in oklab, var(--text) 10%, transparent)">
+            <h3 id="modalTitle" style="margin: 0;"></h3>
+            <form method="dialog">
+                <button class="btn ghost" aria-label="Close modal">✕</button>
+            </form>
+        </div>
+        <div class="modal-content">
+            <div class="modal-details">
+                <p id="modalDesc" class="tiny" style="color: var(--text);"></p>
+                <div id="modalTags" style="display: flex; gap: 10px; flex-wrap: wrap;"></div>
+                <div class="media-row">
+                    <div id="modalVideo"></div>
+                    <div class="media-images">
+                        <div id="modalMainImg"></div>
+                        <div id="modalThumbs" class="thumbs-row"></div>
+                    </div>
+                </div>
+                <div class="actions" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <a id="modalLive" class="btn" href="#" target="_blank" rel="noopener">Live Demo</a>
+                    <a id="modalCode" class="btn ghost" href="#" target="_blank" rel="noopener">Source Code</a>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ===== MODAL (Certification image) ===== -->
+    <div id="certImgModal" class="img-modal" tabindex="-1" style="display: none;" aria-hidden="true">
+        <span class="img-modal-close" tabindex="0" role="button" aria-label="Close certification image">&times;</span>
+        <img id="certImgModalImg" src="" alt="Enlarged certification layout view" />
+    </div>
+
+    <!-- main JS script -->
+    <script src="script.js" defer></script>
+</body>
+
+</html>
